@@ -4,11 +4,20 @@ import { useOrdenes } from "../context/OrdenesContext.jsx";
 import EstadoBadge from "../components/EstadoBadge.jsx";
 import { exportarCsv } from "../utils/exportarCsv.js";
 
+// HU-04: criterios de ordenamiento disponibles para la tabla
+const ORDENES = {
+  "fecha-asc": { texto: "Fecha de ingreso: más antiguas primero", comparar: (a, b) => a.fechaIngreso.localeCompare(b.fechaIngreso) },
+  "fecha-desc": { texto: "Fecha de ingreso: más recientes primero", comparar: (a, b) => b.fechaIngreso.localeCompare(a.fechaIngreso) },
+  "costo-desc": { texto: "Costo: mayor a menor", comparar: (a, b) => b.costo - a.costo },
+  "costo-asc": { texto: "Costo: menor a mayor", comparar: (a, b) => a.costo - b.costo }
+};
+
 export default function ListaOrdenes() {
   const { ordenes, estados, cargando, error } = useOrdenes();
   // useState: estado local del componente para los filtros de búsqueda
   const [busqueda, setBusqueda] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("");
+  const [orden, setOrden] = useState("fecha-asc");
 
   if (cargando) return <p>Cargando órdenes…</p>;
   if (error) return <p className="error">{error}</p>;
@@ -16,7 +25,7 @@ export default function ListaOrdenes() {
   const visibles = ordenes.filter(o =>
     (o.placa + o.cliente).toLowerCase().includes(busqueda.toLowerCase()) &&
     (!filtroEstado || o.estado === filtroEstado)
-  );
+  ).sort(ORDENES[orden].comparar);   // HU-04: el orden se aplica sobre los resultados filtrados
 
   return (
     <section>
@@ -26,6 +35,9 @@ export default function ListaOrdenes() {
         <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)}>
           <option value="">Todos los estados</option>
           {estados.map(e => <option key={e}>{e}</option>)}
+        </select>
+        <select value={orden} onChange={e => setOrden(e.target.value)} aria-label="Ordenar por">
+          {Object.entries(ORDENES).map(([clave, { texto }]) => <option key={clave} value={clave}>{texto}</option>)}
         </select>
         {/* HU-03: exporta solo las órdenes visibles según la búsqueda y el filtro */}
         <button className="boton" onClick={() => exportarCsv(visibles)} disabled={visibles.length === 0}>Exportar CSV</button>
