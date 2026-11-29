@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useOrdenes } from "../context/OrdenesContext.jsx";
 import EstadoBadge from "../components/EstadoBadge.jsx";
+import { exportarCsv } from "../utils/exportarCsv.js";
 
 export default function ListaOrdenes() {
   const { ordenes, estados, cargando, error } = useOrdenes();
@@ -26,6 +27,8 @@ export default function ListaOrdenes() {
           <option value="">Todos los estados</option>
           {estados.map(e => <option key={e}>{e}</option>)}
         </select>
+        {/* HU-03: exporta solo las órdenes visibles según la búsqueda y el filtro */}
+        <button className="boton" onClick={() => exportarCsv(visibles)} disabled={visibles.length === 0}>Exportar CSV</button>
       </div>
       <table>
         <thead><tr><th>Placa</th><th>Cliente</th><th>Vehículo</th><th>Servicio</th><th>Estado</th><th></th></tr></thead>
