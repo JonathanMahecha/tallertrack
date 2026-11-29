@@ -164,4 +164,35 @@ router.delete("/ordenes/:id", (req, res) => {
  */
 router.get("/estados", (req, res) => res.json(ESTADOS));
 
+/**
+ * @openapi
+ * /api/resumen:
+ *   get:
+ *     summary: Resumen del taller (HU-02)
+ *     description: Totales de órdenes, vehículos en taller, cantidad por estado, valor total y valor pendiente por cobrar.
+ *     tags: [Reportes]
+ *     responses:
+ *       200:
+ *         description: Resumen calculado
+ *         content:
+ *           application/json:
+ *             example:
+ *               totalOrdenes: 3
+ *               enTaller: 3
+ *               porEstado: { "Recibido": 1, "En diagnóstico": 0, "En reparación": 1, "Listo para entrega": 1, "Entregado": 0 }
+ *               valorTotal: 550000
+ *               valorPendiente: 550000
+ */
+router.get("/resumen", (req, res) => {
+  const porEstado = Object.fromEntries(ESTADOS.map(e => [e, ordenes.filter(o => o.estado === e).length]));
+  const pendientes = ordenes.filter(o => o.estado !== "Entregado");
+  res.json({
+    totalOrdenes: ordenes.length,
+    enTaller: pendientes.length,
+    porEstado,
+    valorTotal: ordenes.reduce((suma, o) => suma + o.costo, 0),
+    valorPendiente: pendientes.reduce((suma, o) => suma + o.costo, 0)
+  });
+});
+
 export default router;
