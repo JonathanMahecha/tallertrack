@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { ordenes, nuevoId, ESTADOS } from "./data.js";
+import { validarOrden } from "./validaciones.js";
 
 const router = Router();
 
@@ -79,13 +80,15 @@ router.get("/ordenes/:id", (req, res) => {
  *           schema: { $ref: '#/components/schemas/Orden' }
  *     responses:
  *       201: { description: Orden creada }
- *       400: { description: Faltan campos obligatorios }
+ *       400: { description: Faltan campos obligatorios, o la placa o el teléfono no son válidos }
  */
 router.post("/ordenes", (req, res) => {
   const { placa, cliente, telefono = "", vehiculo, servicio, costo = 0 } = req.body;
   if (!placa || !cliente || !vehiculo || !servicio) {
     return res.status(400).json({ mensaje: "Placa, cliente, vehículo y servicio son obligatorios" });
   }
+  const errorValidacion = validarOrden({ placa, telefono });
+  if (errorValidacion) return res.status(400).json({ mensaje: errorValidacion });
   const orden = {
     id: nuevoId(), placa: placa.toUpperCase(), cliente, telefono, vehiculo, servicio,
     estado: "Recibido", costo: Number(costo), fechaIngreso: new Date().toISOString().slice(0, 10)
@@ -111,7 +114,7 @@ router.post("/ordenes", (req, res) => {
  *           schema: { $ref: '#/components/schemas/Orden' }
  *     responses:
  *       200: { description: Orden actualizada }
- *       400: { description: Estado no válido }
+ *       400: { description: Estado, placa o teléfono no válidos }
  *       404: { description: La orden no existe }
  */
 router.put("/ordenes/:id", (req, res) => {
@@ -120,7 +123,10 @@ router.put("/ordenes/:id", (req, res) => {
   if (req.body.estado && !ESTADOS.includes(req.body.estado)) {
     return res.status(400).json({ mensaje: "Estado no válido" });
   }
+  const errorValidacion = validarOrden(req.body);
+  if (errorValidacion) return res.status(400).json({ mensaje: errorValidacion });
   const { id, ...cambios } = req.body;   // el id no se puede modificar
+  if (cambios.placa) cambios.placa = String(cambios.placa).toUpperCase();
   Object.assign(orden, cambios);
   res.json(orden);
 });
