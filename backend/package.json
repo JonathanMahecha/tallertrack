@@ -1,0 +1,17 @@
+{
+  "name": "tallertrack-backend",
+  "version": "1.0.0",
+  "description": "API REST de TallerTrack: gestión de órdenes de servicio de un taller automotriz",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

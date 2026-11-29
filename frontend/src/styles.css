@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Segoe UI, Roboto, sans-serif; background: #f1f5f9; color: #0f172a; }
+.barra { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 2rem; background: #0f172a; color: white; flex-wrap: wrap; }
+.barra h1 { font-size: 1.4rem; margin: 0; }
+.barra nav a { color: #cbd5e1; margin-left: 1.2rem; text-decoration: none; font-weight: 500; }
+.barra nav a.active { color: white; border-bottom: 2px solid #f59e0b; }
+main { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.tarjeta { background: white; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px #0002; display: flex; flex-direction: column; }
+.tarjeta strong { font-size: 1.8rem; }
+.tarjeta span { color: #64748b; font-size: 0.9rem; }
+.boton { display: inline-block; background: #f59e0b; color: #0f172a; padding: 0.6rem 1.2rem; border: none; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.peligro { background: #dc2626; color: white; border: none; border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; }
+.filtros { display: flex; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+input, select, textarea { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px #0002; }
+th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #e2e8f0; }
+.badge { color: white; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+.formulario { display: grid; gap: 0.9rem; max-width: 480px; background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 1px 3px #0002; }
+.formulario label { display: grid; gap: 0.3rem; font-weight: 500; }
+.detalle { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 1px 3px #0002; }
+.detalle dl { display: grid; grid-template-columns: 160px 1fr; gap: 0.5rem; }
+.detalle dt { font-weight: 600; color: #475569; }
+.acciones { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+.error { color: #dc2626; }
