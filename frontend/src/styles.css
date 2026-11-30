@@ -24,3 +24,7 @@ th { background: #e2e8f0; }
 .detalle dt { font-weight: 600; color: #475569; }
 .acciones { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
 .error { color: #dc2626; }
+
+/* HU-05: órdenes con más de 5 días en el taller */
+tr.atrasada td { background: #fef3c7; }
+.texto-atrasado { color: #b45309; font-weight: 600; }

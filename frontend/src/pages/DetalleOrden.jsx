@@ -1,6 +1,7 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useOrdenes } from "../context/OrdenesContext.jsx";
 import EstadoBadge from "../components/EstadoBadge.jsx";
+import { diasEnTaller, estaAtrasada } from "../utils/fechas.js";
 
 export default function DetalleOrden() {
   const { id } = useParams();                     // Lee el parámetro :id de la URL
@@ -25,6 +26,11 @@ export default function DetalleOrden() {
         <dt>Servicio</dt><dd>{orden.servicio}</dd>
         <dt>Costo estimado</dt><dd>${orden.costo.toLocaleString("es-CO")}</dd>
         <dt>Fecha de ingreso</dt><dd>{orden.fechaIngreso}</dd>
+        <dt>Días en el taller</dt>
+        <dd className={estaAtrasada(orden) ? "texto-atrasado" : ""}>
+          {orden.estado === "Entregado" ? "Vehículo entregado" : `${diasEnTaller(orden.fechaIngreso)} día(s)`}
+          {estaAtrasada(orden) && " — atrasado"}
+        </dd>
       </dl>
       <label>Actualizar estado:{" "}
         <select value={orden.estado} onChange={e => cambiarEstado(orden.id, e.target.value)}>

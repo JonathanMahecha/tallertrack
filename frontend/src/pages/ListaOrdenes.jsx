@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useOrdenes } from "../context/OrdenesContext.jsx";
 import EstadoBadge from "../components/EstadoBadge.jsx";
 import { exportarCsv } from "../utils/exportarCsv.js";
+import { diasEnTaller, estaAtrasada, LIMITE_DIAS } from "../utils/fechas.js";
 
 // HU-04: criterios de ordenamiento disponibles para la tabla
 const ORDENES = {
@@ -43,16 +44,17 @@ export default function ListaOrdenes() {
         <button className="boton" onClick={() => exportarCsv(visibles)} disabled={visibles.length === 0}>Exportar CSV</button>
       </div>
       <table>
-        <thead><tr><th>Placa</th><th>Cliente</th><th>Vehículo</th><th>Servicio</th><th>Estado</th><th></th></tr></thead>
+        <thead><tr><th>Placa</th><th>Cliente</th><th>Vehículo</th><th>Servicio</th><th>Estado</th><th>Días</th><th></th></tr></thead>
         <tbody>
           {visibles.map(o => (
-            <tr key={o.id}>
+            <tr key={o.id} className={estaAtrasada(o) ? "atrasada" : ""} title={estaAtrasada(o) ? `Lleva más de ${LIMITE_DIAS} días en el taller` : undefined}>
               <td>{o.placa}</td><td>{o.cliente}</td><td>{o.vehiculo}</td><td>{o.servicio}</td>
               <td><EstadoBadge estado={o.estado} /></td>
+              <td>{o.estado === "Entregado" ? "—" : diasEnTaller(o.fechaIngreso)}</td>
               <td><Link to={`/ordenes/${o.id}`}>Ver detalle</Link></td>
             </tr>
           ))}
-          {visibles.length === 0 && <tr><td colSpan="6">No hay órdenes que coincidan con la búsqueda.</td></tr>}
+          {visibles.length === 0 && <tr><td colSpan="7">No hay órdenes que coincidan con la búsqueda.</td></tr>}
         </tbody>
       </table>
     </section>
