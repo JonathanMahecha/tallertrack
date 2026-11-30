@@ -14,26 +14,11 @@ Proyecto de la asignatura *Electiva – Desarrollo de aplicaciones web* y versio
 ## Cómo ejecutarlo
 Requisito: Node.js 18 o superior.
 
-**1. Back-end**
-cd backend
-
-npm install
-
-npm start
-- API: http://localhost:4000/api/ordenes
-- Documentación Swagger: http://localhost:4000/api-docs
-
-**2. Front-end** (en otra terminal)
-- API: http://localhost:4000/api/ordenes
-- Documentación Swagger: http://localhost:4000/api-docs
-
-**2. Front-end** (en otra terminal)
-cd frontend
-
-npm install
-
-npm run dev
-- Aplicación: http://localhost:5173
+1. Back-end: en la carpeta `backend` ejecutar `npm install` y luego `npm start`.
+   - API: http://localhost:4000/api/ordenes
+   - Documentación Swagger: http://localhost:4000/api-docs
+2. Front-end (en otra terminal): en la carpeta `frontend` ejecutar `npm install` y luego `npm run dev`.
+   - Aplicación: http://localhost:5173
 
 ## Endpoints
 | Método | Ruta | Descripción |
