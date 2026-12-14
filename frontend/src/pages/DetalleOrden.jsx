@@ -7,7 +7,7 @@ export default function DetalleOrden() {
   const { id } = useParams();                     // Lee el parámetro :id de la URL
   const navegar = useNavigate();
   const { ordenes, estados, cargando, cambiarEstado, eliminar } = useOrdenes();
-  if (cargando) return <p>Cargando…</p>;
+  if (cargando) return <p className="cargando">Cargando…</p>;
 
   const orden = ordenes.find(o => o.id === Number(id));
   if (!orden) return <p>La orden no existe. <Link to="/ordenes">Volver al listado</Link></p>;
@@ -18,8 +18,10 @@ export default function DetalleOrden() {
 
   return (
     <section className="detalle">
-      <h2>Orden #{orden.id} — {orden.placa}</h2>
-      <p><EstadoBadge estado={orden.estado} /></p>
+      <div className="detalle-cabecera">
+        <h2>Orden #{orden.id} <span className="placa">{orden.placa}</span></h2>
+        <EstadoBadge estado={orden.estado} />
+      </div>
       <dl>
         <dt>Cliente</dt><dd>{orden.cliente} ({orden.telefono || "sin teléfono"})</dd>
         <dt>Vehículo</dt><dd>{orden.vehiculo}</dd>
@@ -32,7 +34,7 @@ export default function DetalleOrden() {
           {estaAtrasada(orden) && " — atrasado"}
         </dd>
       </dl>
-      <label>Actualizar estado:{" "}
+      <label className="cambio-estado">Actualizar estado:{" "}
         <select value={orden.estado} onChange={e => cambiarEstado(orden.id, e.target.value)}>
           {estados.map(e => <option key={e}>{e}</option>)}
         </select>

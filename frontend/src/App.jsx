@@ -9,11 +9,17 @@ export default function App() {
   return (
     <>
       <header className="barra">
-        <h1>🔧 TallerTrack</h1>
+        <div className="marca">
+          <span className="logo">🔧</span>
+          <div>
+            <h1>TallerTrack</h1>
+            <small>Mecánica Rápida S.A.S.</small>
+          </div>
+        </div>
         {/* NavLink marca automáticamente el enlace de la página activa */}
         <nav>
           <NavLink to="/" end>Inicio</NavLink>
-          <NavLink to="/ordenes">Órdenes</NavLink>
+          <NavLink to="/ordenes" end>Órdenes</NavLink>
           <NavLink to="/ordenes/nueva">Nueva orden</NavLink>
         </nav>
       </header>
@@ -27,6 +33,7 @@ export default function App() {
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
+      <footer className="pie">TallerTrack · Gestión de órdenes de servicio · Mecánica Rápida S.A.S.</footer>
     </>
   );
 }

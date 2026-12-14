@@ -25,13 +25,18 @@ export default function NuevaOrden() {
 
   return (
     <section>
-      <h2>Registrar vehículo</h2>
+      <div className="encabezado">
+        <div>
+          <h2>Registrar vehículo</h2>
+          <p className="subtitulo">Crea una nueva orden de servicio. La placa debe tener 3 letras y 3 números.</p>
+        </div>
+      </div>
       <form onSubmit={enviar} className="formulario">
-        <label>Placa<input name="placa" value={form.placa} onChange={cambiar} required maxLength={6} /></label>
+        <label>Placa<input name="placa" value={form.placa} onChange={cambiar} required maxLength={6} placeholder="ABC123" /></label>
         <label>Cliente<input name="cliente" value={form.cliente} onChange={cambiar} required /></label>
-        <label>Teléfono<input name="telefono" value={form.telefono} onChange={cambiar} /></label>
+        <label>Teléfono<input name="telefono" value={form.telefono} onChange={cambiar} placeholder="3001234567" /></label>
         <label>Vehículo<input name="vehiculo" value={form.vehiculo} onChange={cambiar} placeholder="Marca, modelo y año" required /></label>
-        <label>Servicio solicitado<textarea name="servicio" value={form.servicio} onChange={cambiar} required /></label>
+        <label className="completo">Servicio solicitado<textarea name="servicio" value={form.servicio} onChange={cambiar} required /></label>
         <label>Costo estimado (COP)<input name="costo" type="number" min="0" value={form.costo} onChange={cambiar} /></label>
         {mensaje && <p className="error">{mensaje}</p>}
         <button className="boton" type="submit">Guardar orden</button>

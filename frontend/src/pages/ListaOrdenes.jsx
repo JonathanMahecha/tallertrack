@@ -20,7 +20,7 @@ export default function ListaOrdenes() {
   const [filtroEstado, setFiltroEstado] = useState("");
   const [orden, setOrden] = useState("fecha-asc");
 
-  if (cargando) return <p>Cargando órdenes…</p>;
+  if (cargando) return <p className="cargando">Cargando órdenes…</p>;
   if (error) return <p className="error">{error}</p>;
 
   const visibles = ordenes.filter(o =>
@@ -30,7 +30,14 @@ export default function ListaOrdenes() {
 
   return (
     <section>
-      <h2>Órdenes de servicio</h2>
+      <div className="encabezado">
+        <div>
+          <h2>Órdenes de servicio</h2>
+          <p className="subtitulo">Busca, filtra, ordena y exporta las órdenes del taller.</p>
+        </div>
+        <Link className="boton" to="/ordenes/nueva">+ Nueva orden</Link>
+      </div>
+      <div className="panel">
       <div className="filtros">
         <input placeholder="Buscar por placa o cliente" value={busqueda} onChange={e => setBusqueda(e.target.value)} />
         <select value={filtroEstado} onChange={e => setFiltroEstado(e.target.value)}>
@@ -41,22 +48,26 @@ export default function ListaOrdenes() {
           {Object.entries(ORDENES).map(([clave, { texto }]) => <option key={clave} value={clave}>{texto}</option>)}
         </select>
         {/* HU-03: exporta solo las órdenes visibles según la búsqueda y el filtro */}
-        <button className="boton" onClick={() => exportarCsv(visibles)} disabled={visibles.length === 0}>Exportar CSV</button>
+        <button className="boton secundario" onClick={() => exportarCsv(visibles)} disabled={visibles.length === 0}>⬇ Exportar CSV</button>
+        <span className="contador">{visibles.length} de {ordenes.length} órdenes</span>
       </div>
+      <div className="tabla-contenedor">
       <table>
         <thead><tr><th>Placa</th><th>Cliente</th><th>Vehículo</th><th>Servicio</th><th>Estado</th><th>Días</th><th></th></tr></thead>
         <tbody>
           {visibles.map(o => (
             <tr key={o.id} className={estaAtrasada(o) ? "atrasada" : ""} title={estaAtrasada(o) ? `Lleva más de ${LIMITE_DIAS} días en el taller` : undefined}>
-              <td>{o.placa}</td><td>{o.cliente}</td><td>{o.vehiculo}</td><td>{o.servicio}</td>
+              <td><span className="placa">{o.placa}</span></td><td>{o.cliente}</td><td>{o.vehiculo}</td><td>{o.servicio}</td>
               <td><EstadoBadge estado={o.estado} /></td>
-              <td>{o.estado === "Entregado" ? "—" : diasEnTaller(o.fechaIngreso)}</td>
-              <td><Link to={`/ordenes/${o.id}`}>Ver detalle</Link></td>
+              <td>{o.estado === "Entregado" ? "—" : diasEnTaller(o.fechaIngreso)}{estaAtrasada(o) && <span className="chip-atraso">atrasada</span>}</td>
+              <td><Link className="enlace-detalle" to={`/ordenes/${o.id}`}>Ver detalle →</Link></td>
             </tr>
           ))}
-          {visibles.length === 0 && <tr><td colSpan="7">No hay órdenes que coincidan con la búsqueda.</td></tr>}
+          {visibles.length === 0 && <tr><td colSpan="7" className="vacio">No hay órdenes que coincidan con la búsqueda.</td></tr>}
         </tbody>
       </table>
+      </div>
+      </div>
     </section>
   );
 }
